@@ -10,4 +10,11 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  preview: {
+    allowedHosts: [".onrender.com"],
+  },
+  server: {
+    host: true,
+    port: 5173,
+  },
 });

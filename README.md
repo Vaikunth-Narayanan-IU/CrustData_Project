@@ -29,6 +29,7 @@ This is a cinematic, single-page experience designed to communicate the shift fr
 - Tailwind CSS v4
 - Framer Motion
 - Lucide React
+- Serve (static production server)
 - Local mock data layer (no required API keys)
 
 ## Project Structure
@@ -81,16 +82,16 @@ Build for production:
 npm run build
 ```
 
-Preview production build:
+Run production server:
+
+```bash
+npm start
+```
+
+Optional preview command:
 
 ```bash
 npm run preview
-```
-
-Render-compatible start command:
-
-```bash
-npm run start
 ```
 
 ## Deploy on Render
@@ -108,8 +109,10 @@ This repository includes a `render.yaml` for Render Blueprint deployment.
 
 - Environment: `Node`
 - Build Command: `npm install && npm run build`
-- Start Command: `npm run start`
+- Start Command: `npm start`
 - Node Version: `20`
+
+The production app is served from `dist` via `serve`, which avoids Vite preview host restrictions in Render runtime.
 
 ## Environment Variables
 

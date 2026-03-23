@@ -1,0 +1,305 @@
+import { type ArchitectureStage, type PersonaStory } from "@/types/intelligence";
+
+export const HERO_CTAS = [
+  { label: "See the Signal", target: "#live-simulation" },
+  { label: "Run the Agent", target: "#live-simulation" },
+  { label: "Why Crustdata", target: "#why-now" },
+];
+
+export const BROKEN_WORKFLOW = [
+  "Quarterly database refreshes",
+  "Point-and-click list building",
+  "Lagging enrichment vendors",
+  "Noisy, duplicated entity records",
+  "Manual stitching across tools",
+];
+
+export const CRUSTDATA_WORKFLOW = [
+  "Targeted crawling from source-of-truth surfaces",
+  "Entity resolution with confidence trails",
+  "Freshness-aware trigger stream",
+  "Structured company + people intelligence",
+  "API-native outputs for autonomous agents",
+];
+
+export const PERSONA_STORIES: PersonaStory[] = [
+  {
+    id: "sdr",
+    label: "AI SDR",
+    tagline: "Pipeline prioritization with live intent intelligence",
+    intro:
+      "The sales agent tracks hiring growth, exec shifts, funding velocity, and champion movement to rank accounts before competitors react.",
+    scoreLabel: "Pipeline Priority Score",
+    intelligenceSignals: [
+      {
+        id: "sdr-1",
+        timestamp: "2m ago",
+        title: "VP Engineering joined",
+        detail: "AtlasGrid hired a new VP Engineering from a cloud unicorn, indicating active platform investment.",
+        confidence: 92,
+        freshness: "refreshed 74s ago",
+        source: "LinkedIn Leadership Update",
+        weight: 28,
+        category: "people",
+      },
+      {
+        id: "sdr-2",
+        timestamp: "5m ago",
+        title: "Hiring velocity spike",
+        detail: "Open roles grew from 24 to 41 in 9 days, concentrated in GTM engineering and revops.",
+        confidence: 89,
+        freshness: "refreshed 2m ago",
+        source: "Company Jobs Page",
+        weight: 22,
+        category: "talent",
+      },
+      {
+        id: "sdr-3",
+        timestamp: "11m ago",
+        title: "Champion movement",
+        detail: "Former product lead at existing customer moved into Director role at AtlasGrid.",
+        confidence: 86,
+        freshness: "refreshed 4m ago",
+        source: "People Graph Movement",
+        weight: 25,
+        category: "people",
+      },
+      {
+        id: "sdr-4",
+        timestamp: "16m ago",
+        title: "Fresh funding signal",
+        detail: "New debt facility and expanded GTM hiring suggest immediate budget activation.",
+        confidence: 81,
+        freshness: "refreshed 6m ago",
+        source: "Regulatory Filing",
+        weight: 19,
+        category: "market",
+      },
+    ],
+    actions: [
+      {
+        id: "sdr-a1",
+        title: "Launch champion-first sequence",
+        description: "Personalize outbound around engineering ramp and prior tooling familiarity.",
+        priority: "High",
+        owner: "Prospecting Agent",
+      },
+      {
+        id: "sdr-a2",
+        title: "Escalate to AE pod",
+        description: "Move account into tier-1 sprint and trigger account map generation.",
+        priority: "High",
+        owner: "Pipeline Orchestrator",
+      },
+      {
+        id: "sdr-a3",
+        title: "Monitor executive network",
+        description: "Track adjacent leadership joins for expansion conversation timing.",
+        priority: "Medium",
+        owner: "Signal Watcher",
+      },
+    ],
+  },
+  {
+    id: "recruiter",
+    label: "AI Recruiter",
+    tagline: "Talent discovery powered by movement and hiring intent",
+    intro:
+      "The recruiting agent identifies high-intent companies, role expansion, and candidate movement, then assembles targeted outbound cohorts automatically.",
+    scoreLabel: "Talent Opportunity Score",
+    intelligenceSignals: [
+      {
+        id: "rec-1",
+        timestamp: "1m ago",
+        title: "Platform team expansion",
+        detail: "Northforge added 12 backend openings across infra, observability, and applied AI.",
+        confidence: 94,
+        freshness: "refreshed 41s ago",
+        source: "Hiring Feed",
+        weight: 29,
+        category: "talent",
+      },
+      {
+        id: "rec-2",
+        timestamp: "4m ago",
+        title: "Leadership hiring intent",
+        detail: "Company posted first Head of Talent Operations role, indicating scale-up phase.",
+        confidence: 87,
+        freshness: "refreshed 2m ago",
+        source: "Company Careers",
+        weight: 21,
+        category: "company",
+      },
+      {
+        id: "rec-3",
+        timestamp: "8m ago",
+        title: "Candidate movement cluster",
+        detail: "Three senior ML engineers from a public peer updated profiles within 72 hours.",
+        confidence: 84,
+        freshness: "refreshed 5m ago",
+        source: "People Mobility Graph",
+        weight: 24,
+        category: "people",
+      },
+      {
+        id: "rec-4",
+        timestamp: "14m ago",
+        title: "Geo expansion",
+        detail: "Northforge opened a Warsaw engineering hub and listed relocation packages.",
+        confidence: 79,
+        freshness: "refreshed 7m ago",
+        source: "Press + Hiring Pages",
+        weight: 17,
+        category: "market",
+      },
+    ],
+    actions: [
+      {
+        id: "rec-a1",
+        title: "Generate outbound cohort",
+        description: "Build 35-person target list aligned to infra hiring cluster and movement graph.",
+        priority: "High",
+        owner: "Recruiting Agent",
+      },
+      {
+        id: "rec-a2",
+        title: "Draft role-specific outreach",
+        description: "Personalize by stack, hub location, and leadership expansion timing.",
+        priority: "High",
+        owner: "Message Composer",
+      },
+      {
+        id: "rec-a3",
+        title: "Enable weekly watchlist",
+        description: "Track candidate movement and role updates with confidence thresholds above 80.",
+        priority: "Medium",
+        owner: "Talent Radar",
+      },
+    ],
+  },
+  {
+    id: "investor",
+    label: "AI Investor",
+    tagline: "Diligence triggers from company momentum and operator movement",
+    intro:
+      "The investment agent watches hiring pattern shifts, executive churn, product velocity, and network movement to prioritize diligence in real time.",
+    scoreLabel: "Diligence Trigger Score",
+    intelligenceSignals: [
+      {
+        id: "inv-1",
+        timestamp: "3m ago",
+        title: "Revenue ops hiring burst",
+        detail: "Quartzline tripled revops openings while reducing generalist sales roles.",
+        confidence: 90,
+        freshness: "refreshed 65s ago",
+        source: "Hiring Intent Graph",
+        weight: 26,
+        category: "company",
+      },
+      {
+        id: "inv-2",
+        timestamp: "7m ago",
+        title: "CFO transition signal",
+        detail: "Incoming CFO has public-market background and prior pre-IPO operator experience.",
+        confidence: 88,
+        freshness: "refreshed 3m ago",
+        source: "Executive Movement Feed",
+        weight: 24,
+        category: "people",
+      },
+      {
+        id: "inv-3",
+        timestamp: "9m ago",
+        title: "Engineering-to-sales ratio shift",
+        detail: "Team mix moved from 2.8:1 to 1.9:1 in 2 quarters, indicating go-to-market acceleration.",
+        confidence: 85,
+        freshness: "refreshed 5m ago",
+        source: "People + Role Taxonomy",
+        weight: 23,
+        category: "market",
+      },
+      {
+        id: "inv-4",
+        timestamp: "18m ago",
+        title: "Source reliability variance",
+        detail: "Two conflicting acquisition rumors dismissed by direct source verification checks.",
+        confidence: 77,
+        freshness: "refreshed 9m ago",
+        source: "Source-of-Truth Validator",
+        weight: 14,
+        category: "risk",
+      },
+    ],
+    actions: [
+      {
+        id: "inv-a1",
+        title: "Open fast diligence lane",
+        description: "Route company into priority memo queue with momentum and risk deltas attached.",
+        priority: "High",
+        owner: "Investment Agent",
+      },
+      {
+        id: "inv-a2",
+        title: "Schedule partner brief",
+        description: "Summarize leadership and hiring trajectory for Monday pipeline review.",
+        priority: "Medium",
+        owner: "Diligence Coordinator",
+      },
+      {
+        id: "inv-a3",
+        title: "Track contradictory signals",
+        description: "Maintain a confidence-adjusted watchlist for disputed events.",
+        priority: "Medium",
+        owner: "Risk Sentinel",
+      },
+    ],
+  },
+];
+
+export const ARCHITECTURE_STAGES: ArchitectureStage[] = [
+  {
+    id: "source",
+    title: "Sources of Truth",
+    body: "Company pages, people profiles, hiring surfaces, filings, and first-party web signals.",
+    accent: "from-sky-400 to-cyan-300",
+  },
+  {
+    id: "crawl",
+    title: "Real-Time Collection",
+    body: "Targeted crawling strategy tuned for freshness, relevance, and source provenance.",
+    accent: "from-violet-400 to-fuchsia-300",
+  },
+  {
+    id: "resolve",
+    title: "Entity + Freshness Layer",
+    body: "Identity resolution, deduplication, confidence scoring, and temporal normalization.",
+    accent: "from-emerald-400 to-teal-300",
+  },
+  {
+    id: "api",
+    title: "Trusted Intelligence APIs",
+    body: "Structured payloads optimized for agent loops, trigger workflows, and decisioning.",
+    accent: "from-amber-400 to-orange-300",
+  },
+  {
+    id: "agents",
+    title: "AI Agent Workflows",
+    body: "Sales, recruiting, and investment agents execute actions with current context.",
+    accent: "from-rose-400 to-red-300",
+  },
+];
+
+export const WHY_NOW_POINTS = [
+  {
+    title: "Search is becoming execution",
+    body: "The workflow moved from people searching data manually to agents acting continuously.",
+  },
+  {
+    title: "Freshness is now infrastructure",
+    body: "Agent decisions decay quickly when signal age is unknown or lagging.",
+  },
+  {
+    title: "Structured trust beats noisy volume",
+    body: "Autonomous systems need source confidence, entity clarity, and action-ready payloads.",
+  },
+];
